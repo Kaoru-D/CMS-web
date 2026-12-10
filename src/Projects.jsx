@@ -1,16 +1,38 @@
 import React from 'react'
-import { createClient } from 'contentful';
-
-const client = createClient({
-  space: import.meta.env.VITE_CONTENTFUL_SPACE_ID,
-  accessToken: import.meta.env.VITE_CONTENTFUL_ACCESS_KEY,
-});
-
-client.getEntries().then((response) => console.log(response.items));
+import { useFetchProjects } from './fetchProjects';
 
 const Projects = () => {
+  const { loading, projects } = useFetchProjects();
+
+  if (loading) {
+    return <section className='projects'>
+      <h2>
+        Loading...
+      </h2>
+    </section>;
+  }
+
   return (
-    <h2>Projects</h2>
+    <section className='projects'>
+      <div className='title'>
+        <h2>Proyectos</h2>
+        <div className="title-underline"></div>
+      </div>
+      <div className="projects-center">
+        {projects.map((project) => {
+          const { id, titulo, url, img } = project;
+          return (
+            <a key={id} href={url} target="_blank" rel="noreferrer" className="project">
+              <img src={img} alt={titulo} className="img" />
+                <h5>{titulo}</h5>
+                <div className="btn">
+                  Ver proyecto
+                </div>              
+            </a>
+          );
+        })}
+      </div>
+    </section>
   )
 }
 

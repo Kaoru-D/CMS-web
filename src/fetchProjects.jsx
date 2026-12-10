@@ -7,29 +7,29 @@ const client = createClient({
   accessToken: import.meta.env.VITE_CONTENTFUL_ACCESS_KEY,
 });
 
-const useFetchProjects = () => {
+export const useFetchProjects = () => {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await client.getEntries({content_type: 'ProjectCMS'});
+        const response = await client.getEntries({content_type: 'projectCms'});
         const projectsData = response.items.map((item) => {
-          const { title, url, image } = item.fields;
+          const { titulo, url, imagenes } = item.fields;
           const id = item.sys.id;
-          const img = image?.fields?.file?.url;
-          return { id, title, url, img };
+          const img = imagenes?.fields?.file?.url;
+          return { id, titulo, url, img };
         });
         setProjects(projectsData);
-      } catch (err) {
-        setError(err);
+      } catch (error) {
+        setError(error);
       } finally {
         setLoading(false);
       }
-    };
+    }
     useEffect(() => {
-      fetchProjects();
+      void fetchProjects();
     }, []);
+    return { loading, projects };
 };
